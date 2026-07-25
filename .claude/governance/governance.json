@@ -1,0 +1,235 @@
+{
+  "governance_framework": {
+    "policies": {
+      "investment_guidelines": {
+        "id": "investment-guidelines",
+        "name": "Investment Guidelines Policy",
+        "version": "1.0.0",
+        "description": "Rules and constraints for investment recommendations",
+        "enabled": true,
+        "priority": "critical",
+        "rules": [
+          {
+            "id": "age_validation",
+            "description": "Ensure user is of legal age",
+            "condition": "user.age >= 18",
+            "action_on_violation": "reject",
+            "severity": "critical"
+          },
+          {
+            "id": "savings_validation",
+            "description": "Ensure savings don't exceed income",
+            "condition": "monthly_savings <= monthly_income",
+            "action_on_violation": "warn",
+            "severity": "high"
+          },
+          {
+            "id": "equity_exposure_limit",
+            "description": "Limit equity exposure based on age",
+            "rules": [
+              {"age_max": 25, "equity_max": 100},
+              {"age_max": 30, "equity_max": 95},
+              {"age_max": 40, "equity_max": 80},
+              {"age_max": 50, "equity_max": 60},
+              {"age_max": 60, "equity_max": 40},
+              {"age_max": 70, "equity_max": 25},
+              {"age_max": 120, "equity_max": 10}
+            ],
+            "action_on_violation": "adjust_allocation",
+            "severity": "high"
+          },
+          {
+            "id": "diversification_rule",
+            "description": "Ensure portfolio is diversified",
+            "condition": "all_allocations > 0 OR category_count >= 3",
+            "action_on_violation": "warn",
+            "severity": "medium"
+          },
+          {
+            "id": "risk_matching",
+            "description": "Ensure allocation matches risk tolerance",
+            "rules": [
+              {
+                "risk_level": "Low",
+                "equity_max": 30,
+                "fixed_income_min": 50
+              },
+              {
+                "risk_level": "Medium",
+                "equity_max": 60,
+                "fixed_income_min": 25
+              },
+              {
+                "risk_level": "High",
+                "equity_max": 100,
+                "fixed_income_min": 0
+              }
+            ],
+            "action_on_violation": "adjust_allocation",
+            "severity": "high"
+          }
+        ],
+        "compliance_check": "required_before_recommendation"
+      },
+      "data_privacy": {
+        "id": "data-privacy",
+        "name": "Data Privacy Policy",
+        "version": "1.0.0",
+        "description": "Rules for handling user data",
+        "enabled": true,
+        "priority": "critical",
+        "rules": [
+          {
+            "id": "data_encryption",
+            "description": "All sensitive data must be encrypted",
+            "action_on_violation": "block",
+            "severity": "critical"
+          },
+          {
+            "id": "data_retention",
+            "description": "User data retained for max 90 days",
+            "action_on_violation": "auto_delete",
+            "severity": "high"
+          },
+          {
+            "id": "access_control",
+            "description": "Only authorized users can access data",
+            "action_on_violation": "block_access",
+            "severity": "critical"
+          },
+          {
+            "id": "consent_required",
+            "description": "User consent required before processing",
+            "action_on_violation": "block",
+            "severity": "critical"
+          }
+        ]
+      },
+      "compliance": {
+        "id": "compliance",
+        "name": "Regulatory Compliance Policy",
+        "version": "1.0.0",
+        "description": "Compliance with financial regulations",
+        "enabled": true,
+        "priority": "critical",
+        "rules": [
+          {
+            "id": "disclaimer_required",
+            "description": "Educational disclaimers required",
+            "action_on_violation": "warn",
+            "severity": "high"
+          },
+          {
+            "id": "kyc_check",
+            "description": "Know Your Customer verification",
+            "action_on_violation": "require_verification",
+            "severity": "critical"
+          },
+          {
+            "id": "aml_check",
+            "description": "Anti-Money Laundering check",
+            "action_on_violation": "require_verification",
+            "severity": "critical"
+          }
+        ]
+      }
+    },
+    "role_based_access": {
+      "enabled": true,
+      "roles": [
+        {
+          "id": "user",
+          "name": "End User",
+          "permissions": [
+            "view:own_profile",
+            "create:recommendations",
+            "view:own_recommendations",
+            "read:educational_content"
+          ],
+          "restrictions": [
+            "cannot:modify_system_settings",
+            "cannot:access_other_users_data",
+            "cannot:edit_policies"
+          ]
+        },
+        {
+          "id": "advisor",
+          "name": "Financial Advisor",
+          "permissions": [
+            "view:all_profiles",
+            "create:recommendations",
+            "edit:recommendations",
+            "view:all_recommendations",
+            "manage:users"
+          ],
+          "restrictions": [
+            "cannot:modify_system_settings",
+            "cannot:edit_policies"
+          ]
+        },
+        {
+          "id": "admin",
+          "name": "System Administrator",
+          "permissions": [
+            "full:access"
+          ],
+          "restrictions": []
+        }
+      ]
+    },
+    "audit_trail": {
+      "enabled": true,
+      "log_events": [
+        "recommendation_generated",
+        "user_feedback",
+        "data_access",
+        "policy_violation",
+        "system_change",
+        "security_event"
+      ],
+      "retention_days": 365,
+      "format": "structured_json",
+      "encryption": true
+    },
+    "risk_management": {
+      "enabled": true,
+      "risk_levels": [
+        {
+          "level": "low",
+          "threshold": 1,
+          "action": "monitor"
+        },
+        {
+          "level": "medium",
+          "threshold": 5,
+          "action": "alert"
+        },
+        {
+          "level": "high",
+          "threshold": 10,
+          "action": "escalate"
+        },
+        {
+          "level": "critical",
+          "threshold": 20,
+          "action": "block_and_notify"
+        }
+      ],
+      "incident_response": {
+        "escalation_path": [
+          "support_team",
+          "management",
+          "executive_team"
+        ],
+        "response_time_minutes": 15,
+        "critical_response_time_minutes": 5
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "last_updated": "2026-07-25",
+    "policies": 3,
+    "roles": 3
+  }
+}

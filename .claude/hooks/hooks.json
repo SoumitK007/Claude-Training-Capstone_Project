@@ -1,0 +1,227 @@
+{
+  "hooks": {
+    "on_form_submit": {
+      "name": "Form Submission Handler",
+      "description": "Triggered when user submits investment profile form",
+      "event": "form_submit",
+      "trigger": "investment_profile_form",
+      "enabled": true,
+      "priority": "high",
+      "actions": [
+        {
+          "id": "validate_input",
+          "type": "validation",
+          "description": "Validate user input",
+          "function": "validate_investment_profile",
+          "error_handling": "stop_on_error"
+        },
+        {
+          "id": "calculate_allocation",
+          "type": "skill_invoke",
+          "description": "Invoke investment calculator skill",
+          "skill": "investment-calculator",
+          "error_handling": "continue_on_error"
+        },
+        {
+          "id": "log_submission",
+          "type": "logging",
+          "description": "Log form submission",
+          "level": "info",
+          "format": "structured"
+        },
+        {
+          "id": "track_event",
+          "type": "analytics",
+          "description": "Track user interaction",
+          "event_type": "user_action",
+          "properties": ["form_type", "profile_type", "timestamp"]
+        }
+      ],
+      "error_handlers": [
+        {
+          "error_type": "validation_error",
+          "action": "show_user_message",
+          "message": "Please check your input values"
+        },
+        {
+          "error_type": "calculation_error",
+          "action": "fallback_calculation",
+          "message": "Using default allocation"
+        }
+      ],
+      "success_handlers": [
+        {
+          "action": "show_results",
+          "delay_ms": 0
+        },
+        {
+          "action": "send_notification",
+          "type": "success_message"
+        }
+      ]
+    },
+    "on_profile_change": {
+      "name": "Profile Change Monitor",
+      "description": "Triggered when user changes profile values",
+      "event": "profile_change",
+      "trigger": "form_input_change",
+      "enabled": true,
+      "priority": "medium",
+      "debounce_ms": 500,
+      "actions": [
+        {
+          "id": "update_savings_rate",
+          "type": "calculation",
+          "description": "Update savings rate display",
+          "function": "calculate_savings_rate"
+        },
+        {
+          "id": "validate_profile",
+          "type": "validation",
+          "description": "Validate profile consistency"
+        },
+        {
+          "id": "log_change",
+          "type": "logging",
+          "level": "debug"
+        }
+      ]
+    },
+    "on_scenario_compare": {
+      "name": "Scenario Comparison Handler",
+      "description": "Triggered when user compares scenarios",
+      "event": "scenario_compare",
+      "trigger": "compare_button_click",
+      "enabled": true,
+      "priority": "medium",
+      "actions": [
+        {
+          "id": "prepare_scenarios",
+          "type": "data_preparation",
+          "description": "Prepare scenario data"
+        },
+        {
+          "id": "invoke_analyzer",
+          "type": "subagent_invoke",
+          "description": "Invoke portfolio analyzer",
+          "agent": "portfolio-analyzer",
+          "parallel": true
+        },
+        {
+          "id": "format_comparison",
+          "type": "formatting",
+          "description": "Format comparison results"
+        },
+        {
+          "id": "track_comparison",
+          "type": "analytics",
+          "event_type": "comparison_requested"
+        }
+      ]
+    },
+    "on_recommendation_generated": {
+      "name": "Recommendation Handler",
+      "description": "Triggered when recommendation is generated",
+      "event": "recommendation_generated",
+      "trigger": "allocation_calculated",
+      "enabled": true,
+      "priority": "high",
+      "actions": [
+        {
+          "id": "validate_recommendation",
+          "type": "governance",
+          "description": "Validate against policies",
+          "policy_set": "investment_guidelines"
+        },
+        {
+          "id": "add_disclaimer",
+          "type": "compliance",
+          "description": "Add required disclaimers"
+        },
+        {
+          "id": "encrypt_sensitive_data",
+          "type": "security",
+          "description": "Encrypt recommendations"
+        },
+        {
+          "id": "log_recommendation",
+          "type": "traceability",
+          "description": "Log for audit trail"
+        },
+        {
+          "id": "send_to_storage",
+          "type": "persistence",
+          "description": "Store recommendation"
+        }
+      ]
+    },
+    "on_error": {
+      "name": "Error Handler",
+      "description": "Global error handling hook",
+      "event": "error_occurred",
+      "trigger": "any_error",
+      "enabled": true,
+      "priority": "critical",
+      "actions": [
+        {
+          "id": "log_error",
+          "type": "logging",
+          "level": "error",
+          "format": "full_stack_trace"
+        },
+        {
+          "id": "notify_support",
+          "type": "notification",
+          "condition": "severity >= high"
+        },
+        {
+          "id": "track_incident",
+          "type": "incident_tracking"
+        }
+      ]
+    },
+    "on_user_feedback": {
+      "name": "User Feedback Handler",
+      "description": "Triggered when user provides feedback",
+      "event": "feedback_submitted",
+      "trigger": "feedback_form_submit",
+      "enabled": true,
+      "priority": "medium",
+      "actions": [
+        {
+          "id": "validate_feedback",
+          "type": "validation"
+        },
+        {
+          "id": "categorize_feedback",
+          "type": "classification",
+          "categories": ["bug", "feature_request", "improvement", "other"]
+        },
+        {
+          "id": "log_feedback",
+          "type": "logging"
+        },
+        {
+          "id": "send_notification",
+          "type": "notification",
+          "recipients": ["support_team", "product_team"]
+        }
+      ]
+    }
+  },
+  "hook_orchestration": {
+    "enabled": true,
+    "execution_model": "async",
+    "timeout_ms": 5000,
+    "retry_policy": {
+      "max_retries": 3,
+      "backoff_ms": 100
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "last_updated": "2026-07-25",
+    "total_hooks": 6,
+    "enabled_hooks": 6
+  }
+}

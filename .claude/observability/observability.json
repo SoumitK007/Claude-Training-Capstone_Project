@@ -1,0 +1,427 @@
+{
+  "observability_framework": {
+    "logging": {
+      "enabled": true,
+      "level": "INFO",
+      "format": "structured",
+      "outputs": [
+        {
+          "type": "file",
+          "path": "logs/application.log",
+          "rotation": "daily",
+          "retention_days": 30
+        },
+        {
+          "type": "console",
+          "format": "pretty"
+        },
+        {
+          "type": "remote",
+          "endpoint": "https://logging.example.com/api/logs",
+          "batch_size": 100,
+          "flush_interval_seconds": 60
+        }
+      ],
+      "log_levels": {
+        "DEBUG": "detailed_diagnostic_info",
+        "INFO": "general_information",
+        "WARNING": "warning_messages",
+        "ERROR": "error_events",
+        "CRITICAL": "critical_failures"
+      },
+      "structured_fields": [
+        "timestamp",
+        "level",
+        "logger_name",
+        "message",
+        "user_id",
+        "request_id",
+        "trace_id",
+        "span_id",
+        "exception"
+      ]
+    },
+    "metrics": {
+      "enabled": true,
+      "collection_interval_seconds": 60,
+      "metrics": [
+        {
+          "name": "http_requests_total",
+          "type": "counter",
+          "description": "Total HTTP requests",
+          "labels": ["method", "path", "status"]
+        },
+        {
+          "name": "http_request_duration_ms",
+          "type": "histogram",
+          "description": "HTTP request duration",
+          "buckets": [10, 50, 100, 250, 500, 1000, 2500, 5000],
+          "labels": ["method", "path"]
+        },
+        {
+          "name": "calculation_time_ms",
+          "type": "histogram",
+          "description": "Investment calculation time",
+          "labels": ["calculation_type"]
+        },
+        {
+          "name": "active_users",
+          "type": "gauge",
+          "description": "Currently active users"
+        },
+        {
+          "name": "recommendations_generated",
+          "type": "counter",
+          "description": "Total recommendations generated",
+          "labels": ["recommendation_type", "profile_type"]
+        },
+        {
+          "name": "error_rate",
+          "type": "gauge",
+          "description": "Error rate percentage"
+        },
+        {
+          "name": "api_latency_p50",
+          "type": "gauge",
+          "description": "API latency 50th percentile"
+        },
+        {
+          "name": "api_latency_p99",
+          "type": "gauge",
+          "description": "API latency 99th percentile"
+        }
+      ],
+      "export": {
+        "format": "prometheus",
+        "endpoint": "http://prometheus.example.com:9090",
+        "interval_seconds": 60
+      }
+    },
+    "tracing": {
+      "enabled": true,
+      "sample_rate": 0.1,
+      "exporter": {
+        "type": "jaeger",
+        "endpoint": "http://jaeger.example.com:6831",
+        "protocol": "udp"
+      },
+      "trace_spans": [
+        {
+          "name": "form_submission",
+          "attributes": {
+            "form_type": "string",
+            "num_fields": "integer"
+          }
+        },
+        {
+          "name": "investment_calculation",
+          "attributes": {
+            "age": "integer",
+            "risk_level": "string",
+            "calculation_duration_ms": "integer"
+          }
+        },
+        {
+          "name": "skill_invocation",
+          "attributes": {
+            "skill_name": "string",
+            "skill_duration_ms": "integer",
+            "status": "string"
+          }
+        },
+        {
+          "name": "subagent_execution",
+          "attributes": {
+            "agent_name": "string",
+            "agent_type": "string",
+            "execution_duration_ms": "integer"
+          }
+        },
+        {
+          "name": "mcp_call",
+          "attributes": {
+            "mcp_server": "string",
+            "operation": "string",
+            "response_time_ms": "integer"
+          }
+        },
+        {
+          "name": "policy_validation",
+          "attributes": {
+            "policy_name": "string",
+            "validation_result": "string"
+          }
+        }
+      ]
+    },
+    "alerts": {
+      "enabled": true,
+      "rules": [
+        {
+          "id": "high_error_rate",
+          "name": "High Error Rate Alert",
+          "condition": "error_rate > 5",
+          "duration_minutes": 5,
+          "severity": "high",
+          "notification_channels": ["email", "slack"],
+          "actions": [
+            "send_alert",
+            "create_incident",
+            "notify_oncall"
+          ]
+        },
+        {
+          "id": "calculation_timeout",
+          "name": "Calculation Timeout Alert",
+          "condition": "calculation_time_ms > 5000",
+          "duration_minutes": 1,
+          "severity": "high",
+          "actions": [
+            "send_alert",
+            "retry_calculation"
+          ]
+        },
+        {
+          "id": "api_latency_p99",
+          "name": "High API Latency P99",
+          "condition": "api_latency_p99 > 2000",
+          "duration_minutes": 10,
+          "severity": "medium",
+          "actions": [
+            "send_alert",
+            "scale_resources"
+          ]
+        },
+        {
+          "id": "compliance_violation",
+          "name": "Compliance Violation Detected",
+          "condition": "compliance_check_failed",
+          "duration_minutes": 0,
+          "severity": "critical",
+          "actions": [
+            "block_operation",
+            "send_alert",
+            "create_incident",
+            "escalate"
+          ]
+        },
+        {
+          "id": "security_event",
+          "name": "Security Event Detected",
+          "condition": "security_event_detected",
+          "duration_minutes": 0,
+          "severity": "critical",
+          "actions": [
+            "send_alert",
+            "investigate",
+            "escalate"
+          ]
+        }
+      ]
+    },
+    "dashboards": {
+      "enabled": true,
+      "dashboards": [
+        {
+          "id": "overview",
+          "name": "System Overview",
+          "description": "High-level system health",
+          "panels": [
+            {
+              "name": "Request Rate",
+              "metric": "http_requests_total",
+              "type": "line_chart"
+            },
+            {
+              "name": "Error Rate",
+              "metric": "error_rate",
+              "type": "gauge"
+            },
+            {
+              "name": "Active Users",
+              "metric": "active_users",
+              "type": "gauge"
+            },
+            {
+              "name": "API Latency",
+              "metrics": ["api_latency_p50", "api_latency_p99"],
+              "type": "line_chart"
+            }
+          ]
+        },
+        {
+          "id": "recommendations",
+          "name": "Recommendations Analytics",
+          "description": "Investment recommendations metrics",
+          "panels": [
+            {
+              "name": "Recommendations Generated",
+              "metric": "recommendations_generated",
+              "type": "counter"
+            },
+            {
+              "name": "Calculation Performance",
+              "metric": "calculation_time_ms",
+              "type": "histogram"
+            },
+            {
+              "name": "Profile Distribution",
+              "metric": "recommendations_generated",
+              "group_by": "profile_type",
+              "type": "pie_chart"
+            }
+          ]
+        },
+        {
+          "id": "compliance",
+          "name": "Compliance Dashboard",
+          "description": "Policy and compliance metrics",
+          "panels": [
+            {
+              "name": "Policy Violations",
+              "metric": "policy_violations",
+              "type": "counter"
+            },
+            {
+              "name": "Validation Status",
+              "metric": "policy_validation_result",
+              "type": "status_indicator"
+            },
+            {
+              "name": "Audit Events",
+              "metric": "audit_events",
+              "type": "timeline"
+            }
+          ]
+        }
+      ]
+    },
+    "health_checks": {
+      "enabled": true,
+      "interval_seconds": 30,
+      "checks": [
+        {
+          "name": "api_health",
+          "endpoint": "/health",
+          "method": "GET",
+          "timeout_seconds": 5,
+          "expected_status": 200
+        },
+        {
+          "name": "database_health",
+          "type": "database",
+          "query": "SELECT 1",
+          "timeout_seconds": 5
+        },
+        {
+          "name": "cache_health",
+          "type": "cache",
+          "operation": "ping",
+          "timeout_seconds": 5
+        },
+        {
+          "name": "mcp_servers_health",
+          "type": "dependency",
+          "dependencies": [
+            "market-data",
+            "compliance",
+            "audit-logger"
+          ],
+          "timeout_seconds": 10
+        }
+      ],
+      "alerting": {
+        "failure_threshold": 3,
+        "check_window_minutes": 5
+      }
+    }
+  },
+  "traceability": {
+    "request_tracking": {
+      "enabled": true,
+      "correlation_id": {
+        "generation": "auto",
+        "header": "X-Correlation-ID"
+      },
+      "trace_id": {
+        "generation": "auto",
+        "header": "X-Trace-ID"
+      },
+      "request_log_format": {
+        "fields": [
+          "timestamp",
+          "correlation_id",
+          "trace_id",
+          "user_id",
+          "request_path",
+          "method",
+          "status_code",
+          "response_time_ms",
+          "error_message"
+        ]
+      }
+    },
+    "audit_trail": {
+      "enabled": true,
+      "events_to_track": [
+        "recommendation_generated",
+        "policy_check",
+        "user_access",
+        "data_access",
+        "configuration_change",
+        "alert_triggered",
+        "incident_created"
+      ],
+      "audit_record_format": {
+        "fields": [
+          "timestamp",
+          "trace_id",
+          "user_id",
+          "event_type",
+          "resource",
+          "action",
+          "status",
+          "details"
+        ]
+      },
+      "storage": {
+        "type": "database",
+        "table": "audit_trail",
+        "retention_days": 365
+      }
+    },
+    "change_tracking": {
+      "enabled": true,
+      "track_changes": [
+        "recommendations",
+        "policies",
+        "system_configuration"
+      ],
+      "change_log_format": {
+        "fields": [
+          "timestamp",
+          "trace_id",
+          "user_id",
+          "resource_type",
+          "resource_id",
+          "change_type",
+          "old_value",
+          "new_value",
+          "reason"
+        ]
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "last_updated": "2026-07-25",
+    "components": {
+      "logging": true,
+      "metrics": true,
+      "tracing": true,
+      "alerts": true,
+      "dashboards": true,
+      "health_checks": true
+    }
+  }
+}

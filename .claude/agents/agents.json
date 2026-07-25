@@ -1,0 +1,137 @@
+{
+  "agents": [
+    {
+      "id": "investment-advisor",
+      "name": "Investment Advisor",
+      "type": "subagent",
+      "description": "Provides personalized investment recommendations",
+      "model": "claude-opus-5",
+      "reasoning_effort": "high",
+      "enabled": true,
+      "version": "1.0.0",
+      "tools": [
+        "investment-calculator",
+        "portfolio-analyzer",
+        "risk-assessor"
+      ],
+      "responsibilities": [
+        "Calculate allocations",
+        "Analyze portfolios",
+        "Generate explanations",
+        "Compare scenarios"
+      ],
+      "permissions": [
+        "read:user_profile",
+        "read:market_data",
+        "write:recommendations",
+        "execute:calculations"
+      ],
+      "sla": {
+        "response_time_ms": 2000,
+        "availability_percent": 99.9,
+        "error_rate_percent": 0.1
+      }
+    },
+    {
+      "id": "risk-analyst",
+      "name": "Risk Analyst",
+      "type": "subagent",
+      "description": "Analyzes investment risk and exposure",
+      "model": "claude-sonnet-5",
+      "reasoning_effort": "medium",
+      "enabled": true,
+      "version": "1.0.0",
+      "tools": [
+        "risk-assessor",
+        "portfolio-analyzer"
+      ],
+      "responsibilities": [
+        "Assess risk tolerance",
+        "Identify exposures",
+        "Calculate risk metrics",
+        "Suggest risk adjustments"
+      ],
+      "permissions": [
+        "read:portfolio_data",
+        "read:market_data",
+        "write:risk_assessments"
+      ],
+      "sla": {
+        "response_time_ms": 1500,
+        "availability_percent": 99.9,
+        "error_rate_percent": 0.1
+      }
+    },
+    {
+      "id": "goal-planner",
+      "name": "Goal Planner",
+      "type": "subagent",
+      "description": "Helps plan and track investment goals",
+      "model": "claude-sonnet-5",
+      "reasoning_effort": "medium",
+      "enabled": true,
+      "version": "1.0.0",
+      "tools": [
+        "goal-tracker",
+        "portfolio-analyzer"
+      ],
+      "responsibilities": [
+        "Plan investment goals",
+        "Track progress",
+        "Suggest adjustments",
+        "Calculate milestones"
+      ],
+      "permissions": [
+        "read:goals",
+        "write:progress_updates",
+        "read:portfolio_data"
+      ],
+      "sla": {
+        "response_time_ms": 1500,
+        "availability_percent": 99.9,
+        "error_rate_percent": 0.1
+      }
+    },
+    {
+      "id": "education-tutor",
+      "name": "Education Tutor",
+      "type": "subagent",
+      "description": "Provides investment education and explains concepts",
+      "model": "claude-haiku-4-5",
+      "reasoning_effort": "low",
+      "enabled": true,
+      "version": "1.0.0",
+      "tools": [],
+      "responsibilities": [
+        "Explain concepts",
+        "Answer questions",
+        "Provide examples",
+        "Suggest resources"
+      ],
+      "permissions": [
+        "read:knowledge_base"
+      ],
+      "sla": {
+        "response_time_ms": 1000,
+        "availability_percent": 99.9,
+        "error_rate_percent": 0.1
+      }
+    }
+  ],
+  "orchestration": {
+    "enabled": true,
+    "parallel_execution": true,
+    "max_parallel_agents": 3,
+    "timeout_ms": 5000,
+    "retry_policy": {
+      "max_retries": 3,
+      "backoff_ms": 100
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "last_updated": "2026-07-25",
+    "total_agents": 4,
+    "enabled_agents": 4
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "skills": [
+    {
+      "id": "investment-calculator",
+      "name": "Investment Calculator",
+      "description": "Calculate personalized investment allocations",
+      "category": "investment",
+      "enabled": true,
+      "version": "1.0.0",
+      "triggers": [
+        "calculate",
+        "allocation",
+        "investment",
+        "portfolio",
+        "recommend"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": ["age", "monthly_income", "monthly_savings", "risk_preference", "investment_goal"],
+        "properties": {
+          "age": {
+            "type": "integer",
+            "minimum": 18,
+            "maximum": 80
+          },
+          "monthly_income": {
+            "type": "number",
+            "minimum": 10000
+          },
+          "monthly_savings": {
+            "type": "number",
+            "minimum": 1000
+          },
+          "risk_preference": {
+            "type": "string",
+            "enum": ["Low", "Medium", "High"]
+          },
+          "investment_goal": {
+            "type": "string",
+            "enum": ["Short-term", "Medium-term", "Long-term"]
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "allocation": {
+            "type": "object",
+            "description": "Investment allocation percentages"
+          },
+          "monthly_breakdown": {
+            "type": "object",
+            "description": "Monthly investment amounts"
+          },
+          "metrics": {
+            "type": "object",
+            "description": "Key investment metrics"
+          },
+          "explanation": {
+            "type": "string",
+            "description": "Detailed explanation"
+          }
+        }
+      },
+      "performance": {
+        "response_time_ms": 500,
+        "success_rate_percent": 99,
+        "availability_percent": 99.9
+      },
+      "permissions": [
+        "read:user_profile",
+        "write:recommendations",
+        "execute:calculations"
+      ]
+    },
+    {
+      "id": "portfolio-analyzer",
+      "name": "Portfolio Analyzer",
+      "description": "Analyze and compare investment portfolios",
+      "category": "analysis",
+      "enabled": true,
+      "version": "1.0.0",
+      "triggers": [
+        "analyze",
+        "compare",
+        "portfolio",
+        "performance"
+      ],
+      "permissions": [
+        "read:portfolio_data",
+        "read:market_data"
+      ]
+    },
+    {
+      "id": "risk-assessor",
+      "name": "Risk Assessor",
+      "description": "Assess investment risk profile",
+      "category": "risk",
+      "enabled": true,
+      "version": "1.0.0",
+      "triggers": [
+        "risk",
+        "assess",
+        "tolerance",
+        "exposure"
+      ],
+      "permissions": [
+        "read:user_profile",
+        "read:portfolio_data"
+      ]
+    },
+    {
+      "id": "goal-tracker",
+      "name": "Goal Tracker",
+      "description": "Track investment goals and progress",
+      "category": "tracking",
+      "enabled": true,
+      "version": "1.0.0",
+      "triggers": [
+        "track",
+        "goal",
+        "progress",
+        "milestone"
+      ],
+      "permissions": [
+        "read:goals",
+        "write:progress_updates",
+        "read:portfolio_data"
+      ]
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "last_updated": "2026-07-25",
+    "total_skills": 4,
+    "enabled_skills": 4
+  }
+}

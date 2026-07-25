@@ -1,0 +1,246 @@
+{
+  "mcp_servers": {
+    "market_data_provider": {
+      "id": "market-data",
+      "name": "Market Data Provider",
+      "description": "Provides real-time market data and indices",
+      "type": "data_provider",
+      "enabled": true,
+      "url": "mcp://market-data.example.com",
+      "protocol": "mcp_v1",
+      "authentication": {
+        "type": "api_key",
+        "key_path": "secrets/market_data_api_key"
+      },
+      "capabilities": [
+        "get_stock_prices",
+        "get_mutual_fund_data",
+        "get_bond_yields",
+        "get_market_indices"
+      ],
+      "endpoints": [
+        {
+          "name": "get_mutual_fund_returns",
+          "method": "GET",
+          "path": "/api/v1/mutual-funds/{fund_id}/returns",
+          "rate_limit": 1000
+        },
+        {
+          "name": "get_market_sentiment",
+          "method": "GET",
+          "path": "/api/v1/market/sentiment",
+          "rate_limit": 100
+        },
+        {
+          "name": "get_inflation_data",
+          "method": "GET",
+          "path": "/api/v1/economic/inflation",
+          "rate_limit": 50
+        }
+      ],
+      "performance": {
+        "response_time_ms": 500,
+        "availability_percent": 99.9,
+        "cache_ttl_seconds": 300
+      }
+    },
+    "blockchain_provider": {
+      "id": "blockchain",
+      "name": "Blockchain Data Provider",
+      "description": "Provides blockchain and cryptocurrency data",
+      "type": "data_provider",
+      "enabled": true,
+      "url": "mcp://blockchain.example.com",
+      "protocol": "mcp_v1",
+      "authentication": {
+        "type": "oauth2",
+        "client_id": "blockchain_client_id"
+      },
+      "capabilities": [
+        "get_crypto_prices",
+        "get_blockchain_metrics",
+        "verify_transactions"
+      ]
+    },
+    "compliance_service": {
+      "id": "compliance",
+      "name": "Compliance & Regulatory Service",
+      "description": "Provides compliance checks and regulatory rules",
+      "type": "governance",
+      "enabled": true,
+      "url": "mcp://compliance.example.com",
+      "protocol": "mcp_v1",
+      "authentication": {
+        "type": "certificate",
+        "cert_path": "certs/compliance_cert.pem"
+      },
+      "capabilities": [
+        "validate_recommendation",
+        "check_regulations",
+        "verify_kyc",
+        "check_aml"
+      ],
+      "endpoints": [
+        {
+          "name": "validate_allocation",
+          "method": "POST",
+          "path": "/api/v1/validate/allocation",
+          "rate_limit": 100
+        },
+        {
+          "name": "check_regulations",
+          "method": "POST",
+          "path": "/api/v1/check/regulations",
+          "rate_limit": 50
+        }
+      ]
+    },
+    "audit_logger": {
+      "id": "audit-logger",
+      "name": "Audit Logging Service",
+      "description": "Provides comprehensive audit logging",
+      "type": "observability",
+      "enabled": true,
+      "url": "mcp://audit.example.com",
+      "protocol": "mcp_v1",
+      "authentication": {
+        "type": "api_key"
+      },
+      "capabilities": [
+        "log_action",
+        "log_access",
+        "log_change",
+        "generate_audit_report"
+      ]
+    },
+    "notification_service": {
+      "id": "notifications",
+      "name": "Notification Service",
+      "description": "Sends notifications and alerts",
+      "type": "communication",
+      "enabled": true,
+      "url": "mcp://notifications.example.com",
+      "protocol": "mcp_v1",
+      "authentication": {
+        "type": "api_key"
+      },
+      "capabilities": [
+        "send_email",
+        "send_sms",
+        "send_push_notification",
+        "send_alert"
+      ],
+      "channels": [
+        "email",
+        "sms",
+        "in_app",
+        "telegram"
+      ]
+    },
+    "data_analytics": {
+      "id": "analytics",
+      "name": "Data Analytics Service",
+      "description": "Provides analytics and insights",
+      "type": "analytics",
+      "enabled": true,
+      "url": "mcp://analytics.example.com",
+      "protocol": "mcp_v1",
+      "authentication": {
+        "type": "api_key"
+      },
+      "capabilities": [
+        "track_event",
+        "analyze_user_behavior",
+        "generate_report",
+        "predict_trends"
+      ]
+    }
+  },
+  "plugin_registry": {
+    "enabled": true,
+    "plugins": [
+      {
+        "id": "financial-calculator-plugin",
+        "name": "Financial Calculator Plugin",
+        "description": "Extended financial calculations",
+        "version": "1.0.0",
+        "author": "Finance Team",
+        "enabled": true,
+        "entry_point": "plugins/financial_calculator.py",
+        "dependencies": [],
+        "functions": [
+          "calculate_cagr",
+          "calculate_returns",
+          "calculate_tax_implications"
+        ]
+      },
+      {
+        "id": "data-visualization-plugin",
+        "name": "Data Visualization Plugin",
+        "description": "Advanced data visualization",
+        "version": "1.0.0",
+        "author": "UI Team",
+        "enabled": true,
+        "entry_point": "plugins/visualization.py",
+        "dependencies": ["matplotlib", "plotly"],
+        "functions": [
+          "render_chart",
+          "render_dashboard",
+          "export_visualization"
+        ]
+      },
+      {
+        "id": "export-plugin",
+        "name": "Export Plugin",
+        "description": "Export recommendations as PDF/Excel",
+        "version": "1.0.0",
+        "author": "Integration Team",
+        "enabled": true,
+        "entry_point": "plugins/export.py",
+        "dependencies": ["reportlab", "openpyxl"],
+        "functions": [
+          "export_to_pdf",
+          "export_to_excel",
+          "export_to_json"
+        ]
+      }
+    ]
+  },
+  "integration_points": [
+    {
+      "name": "Real-time Market Data",
+      "mcp_server": "market_data_provider",
+      "operation": "get_mutual_fund_returns",
+      "frequency": "on_demand",
+      "cache": true
+    },
+    {
+      "name": "Compliance Validation",
+      "mcp_server": "compliance_service",
+      "operation": "validate_allocation",
+      "frequency": "every_recommendation",
+      "critical": true
+    },
+    {
+      "name": "Audit Logging",
+      "mcp_server": "audit_logger",
+      "operation": "log_action",
+      "frequency": "all_events",
+      "critical": false
+    },
+    {
+      "name": "User Notifications",
+      "mcp_server": "notification_service",
+      "operation": "send_email",
+      "frequency": "on_demand",
+      "critical": false
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "last_updated": "2026-07-25",
+    "mcp_servers": 6,
+    "plugins": 3,
+    "integration_points": 4
+  }
+}
