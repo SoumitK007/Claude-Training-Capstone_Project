@@ -1,0 +1,68 @@
+[
+  {
+    "test_name": "Normal Load (50 users, 30 req each)",
+    "timestamp": "2026-07-25T05:38:48.021426",
+    "duration": 0.08994078636169434,
+    "num_users": 50,
+    "requests_per_user": 30,
+    "stats": {
+      "total_requests": 1500,
+      "successful_requests": 1500,
+      "failed_requests": 0,
+      "error_rate": 0.0,
+      "success_rate": 100.0,
+      "avg_response_time": 0.4,
+      "min_response_time": 0.3,
+      "max_response_time": 0.5,
+      "p50": 0.401,
+      "p95": 0.49,
+      "p99": 0.499,
+      "std_dev": 0.058,
+      "throughput": 16677.64
+    }
+  },
+  {
+    "test_name": "Peak Load (200 users, 15 req each)",
+    "timestamp": "2026-07-25T05:38:50.304482",
+    "duration": 0.27275919914245605,
+    "num_users": 200,
+    "requests_per_user": 15,
+    "stats": {
+      "total_requests": 3000,
+      "successful_requests": 3000,
+      "failed_requests": 0,
+      "error_rate": 0.0,
+      "success_rate": 100.0,
+      "avg_response_time": 0.4,
+      "min_response_time": 0.3,
+      "max_response_time": 0.5,
+      "p50": 0.401,
+      "p95": 0.49,
+      "p99": 0.498,
+      "std_dev": 0.058,
+      "throughput": 10998.71
+    }
+  },
+  {
+    "test_name": "Stress Test (500 users, 5 req each)",
+    "timestamp": "2026-07-25T05:38:52.547070",
+    "duration": 0.22855114936828613,
+    "num_users": 500,
+    "requests_per_user": 5,
+    "stats": {
+      "total_requests": 2500,
+      "successful_requests": 2500,
+      "failed_requests": 0,
+      "error_rate": 0.0,
+      "success_rate": 100.0,
+      "avg_response_time": 0.398,
+      "min_response_time": 0.3,
+      "max_response_time": 0.5,
+      "p50": 0.397,
+      "p95": 0.488,
+      "p99": 0.498,
+      "std_dev": 0.057,
+      "throughput": 10938.47
+    }
+  }
+]
